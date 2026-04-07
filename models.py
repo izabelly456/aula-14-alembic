@@ -14,8 +14,9 @@ session = Session()
 class Curso(Base):
     __tablename__ = 'cursos'
     id = Column(Integer, primary_key=True)
-    nome = Column(String('100'), nullable=False)
+    nome = Column(String(100), nullable=False)
     carga_horaria = Column(Integer, nullable=False)
+    descricao = Column(String(150))
 
     alunos = relationship('Aluno', back_populates='curso')
 
